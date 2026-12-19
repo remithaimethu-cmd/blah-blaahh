@@ -1,3 +1,4 @@
+import { media } from "./media";
 import geometry from "./geography.json";
 import { sites } from "./map";
 import { translate } from "./locale";
@@ -64,7 +65,7 @@ export function explore(
     const [name, , , s] = sites[i];
     return `<button data-act="spot ${i}" aria-label="${name}" aria-pressed="${i === n}" style="left:${(tx - 150) / 3.6}%;top:${y / 5.8}%">${art(i === 10 ? "leopard" : s)}</button>`;
   };
-  return `<div class="explorer"><div class="window"><img loading="lazy" width="1100" height="780" src="/${photos[n]}.jpg" alt="${list("placeAlt")[n]}"><span>${list("regions")[site[5]]}</span></div>
+  return `<div class="explorer"><div class="window"><img loading="lazy" width="1100" height="780" src="${media(photos[n] + ".jpg")}" alt="${list("placeAlt")[n]}"><span>${list("regions")[site[5]]}</span></div>
  <div class="spot"><div class="destTabs">${choices.map((i) => `<button data-act="spot ${i}" aria-pressed="${n === i}">${sites[i][0]}</button>`).join("")}</div>
  <div class="spotBody"><div><small>${list("vibes")[vibe]}</small><h3>${site[0]}</h3><p>${list("activities")[n]} ${list("extras")[n]}</p>
  <b>${words[3]} · ${months[site[9] - 1]} – ${months[site[10] - 1]}</b></div>
@@ -93,7 +94,9 @@ export function album(
   const ids = kind ? fairs : travelers,
     caps = list(kind ? "fairCaptions" : "travelCaptions");
   const src = (i: number) =>
-    kind ? (i === 1 ? "/fair1.webp" : `/fair${i}.jpg`) : `/trip${ids[i]}.webp`;
+    media(
+      kind ? (i === 1 ? "fair1.webp" : `fair${i}.jpg`) : `trip${ids[i]}.webp`,
+    );
   const caption = (i: number) =>
     kind ? (i === 1 ? "" : "ITB Asia · Singapore 2026 — ") + caps[i] : caps[i];
   const total = ids.length;

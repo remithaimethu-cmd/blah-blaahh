@@ -1,0 +1,9 @@
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  root: "app",
+  publicDir: "../public",
+  base: "./",
+  server: { fs: { allow: [process.cwd()] } },
+  build: { outDir: "../dist", emptyOutDir: true },
+});

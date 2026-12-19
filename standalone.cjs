@@ -30,32 +30,13 @@ assets["site.webmanifest"] =
   "data:application/manifest+json;base64," +
   Buffer.from(JSON.stringify(manifest)).toString("base64");
 const page = read("index.html")
-  .replace(/href="\/([^"]+?)"/g, (raw, name) =>
+  .replace(/href="\.\/([^"]+?)"/g, (raw, name) =>
     !name.includes("/") && assets[name] ? 'href="' + assets[name] + '"' : raw,
   )
-  .replace(/<script .*?src="\/(.*?)"><\/script>/, (_, f) => {
-    const js = read(f)
-      .replace(
-        /src="\/([\w-]+\.png)"/g,
-        (_, name) => 'src="' + assets[name] + '"',
-      )
-      .replace(/"\/([\w-]+\.(?:jpg|png|webp))"/g, (raw, key) =>
-        assets[key] ? "localFiles[" + JSON.stringify(key) + "]" : raw,
-      )
-      .replace(
-        /\/(trip|fair)?\$\{([^}]+)\}\.(png|jpg|webp)/g,
-        (_, prefix, expr, ext) =>
-          '${localFiles["' +
-          (prefix || "") +
-          '"+(' +
-          expr +
-          ")" +
-          '+".' +
-          ext +
-          '"]}',
-      );
+  .replace(/<script .*?src="\.\/(.*?)"><\/script>/, (_, f) => {
+    const js = read(f);
     return (
-      '<script type="module">const localFiles=' +
+      '<script type="module">window.tripAssets=' +
       JSON.stringify(
         Object.fromEntries(
           Object.entries(assets).filter(([f]) => !f.includes("/")),
@@ -67,11 +48,13 @@ const page = read("index.html")
     );
   })
   .replace(
-    /<link rel="stylesheet".*?href="\/(.*?)">/,
+    /<link rel="stylesheet".*?href="\.\/(.*?)">/,
     (_, f) =>
       "<style>" +
       read(f).replace(/url\(\/?([^()]+)\)/g, (raw, path) =>
-        assets[path] ? "url(" + assets[path] + ")" : raw,
+        assets["assets/" + path.replace(/^\.\//, "")]
+          ? "url(" + assets["assets/" + path.replace(/^\.\//, "")] + ")"
+          : raw,
       ) +
       "</style>",
   );

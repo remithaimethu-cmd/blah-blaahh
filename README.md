@@ -47,6 +47,12 @@ The checks use the standalone file. Screenshots, installed dependencies and buil
 
 The generated assets are tracked. For optional regeneration, run `node sources/brand.cjs` with Chrome installed or `node sources/compile.cjs` for geographic data. The review importer needs a separate approved operator HTML export and overwrites the review data. Check the diff before committing.
 
+## GitHub Pages
+
+The [live site](https://remithaimethu-cmd.github.io/blah-blaahh/) uses **Deploy from a branch** with **main** and **/(root)**. The root HTML is generated. Edit `app/index.html` or the TypeScript and CSS sources, then run `npm run build`. Commit the generated `index.html`, `site.webmanifest` and `site/` alongside the source changes. Keep `.nojekyll` in place. Pages updates after a push or merge to main.
+
+The published site reads media from `public/`. Do not commit secrets or unpublished client files anywhere in this repository.
+
 ## Team workflow
 
 Start each change on a new branch. Choose your own descriptive branch name.
@@ -60,7 +66,7 @@ git switch -c feature/update-itinerary
 After making changes, build and test, inspect `git status` and stage only the intended files.
 
 ```sh
-git add main.ts style.css
+git add main.ts style.css index.html site.webmanifest site/
 git diff --cached
 git commit -m "Update itinerary layout"
 git push -u origin feature/update-itinerary

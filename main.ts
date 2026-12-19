@@ -1,3 +1,4 @@
+import { media } from "./media";
 import "@fontsource/fraunces/latin-800.css";
 import "@fontsource/fraunces/latin-700-italic.css";
 import "@fontsource/caveat/latin-700.css";
@@ -8,14 +9,13 @@ import "@fortawesome/fontawesome-free/css/solid.css";
 import "@fortawesome/fontawesome-free/css/brands.css";
 import "./style.css";
 import { explore, album, stops, current } from "./journeys";
-const brand =
-  '<a href="#" class="brand"><img src="/brand.png" alt="Trip Sri Lanka"></a>';
+const brand = `<a href="#" class="brand"><img src="${media("brand.png")}" alt="Trip Sri Lanka"></a>`;
 let spot = -1;
 
 const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
 const icon = (s: string) =>
   `<i aria-hidden="true" class="fa-${s == "whatsapp" ? "brands" : "solid"} fa-${s}"></i>`;
-const art = (s: string) => `<img src="/${s}.png" alt="">`;
+const art = (s: string) => `<img src="${media(s + ".png")}" alt="">`;
 const button = (label: string, action: string, cls = "") =>
   `<button class="${cls}" data-act="${action}">${label}</button>`;
 const wa = "https://wa.me/94773507005",
@@ -192,7 +192,7 @@ function render() {
         `<span>${icon(["people-group", "route", "shield-heart"][i])} ${a}</span>`,
     )
     .join("")}</div></div>
-<div class="album"><img class="flagship" src="/flagship.png" alt="Trip Sri Lanka">
+<div class="album"><img class="flagship" src="${media("flagship.png")}" alt="Trip Sri Lanka">
 <svg class="trail" viewBox="0 0 600 500"><path d="M5 155C180 95 30 0 35 90S360 0 542 108S480 320 591 378" stroke="#2B2623" stroke-width="2" stroke-dasharray="7 7" fill="none"/></svg>
 <div class="back"></div><button class="photo" data-act="next" aria-label="${list("photos")[1]}"></button>
 ${["bird", "palm", "elephant", "tuk"].map(sticker).join("")}
@@ -242,7 +242,7 @@ ${row("4. " + steps[3], "sizes")}${button(t("reset"), "reset", "link")}</div>
   };
 }
 function photoUrl(n: number) {
-  return `/${n}.jpg`;
+  return media(n + ".jpg");
 }
 function photos() {
   const sets = [
@@ -260,8 +260,8 @@ function photos() {
       el.dataset.motif = name;
     });
   $(".photo").innerHTML =
-    `<img src="/${slide}.jpg" alt="${places[slide]}"><span>${icon("location-dot")} ${places[slide]}</span>`;
-  $(".back").style.backgroundImage = `url('/${(slide + 1) % 3}.jpg')`;
+    `<img src="${photoUrl(slide)}" alt="${places[slide]}"><span>${icon("location-dot")} ${places[slide]}</span>`;
+  $(".back").style.backgroundImage = `url('${photoUrl((slide + 1) % 3)}')`;
   $("#dots").innerHTML = places
     .slice(0, 3)
     .map((p, i) =>
@@ -333,7 +333,7 @@ function openPanel(content: string, drawer = false) {
 }
 function postcard() {
   const l = list("letter");
-  openPanel(`<img class="secondary" src="/brand.png" alt="Trip Sri Lanka"><h3>${t("card")}</h3>${t("hint")}
+  openPanel(`<img class="secondary" src="${media("brand.png")}" alt="Trip Sri Lanka"><h3>${t("card")}</h3>${t("hint")}
  <div id="picks"></div><div class="letter">${l[0]}<br>${l[1]} <select id="pv" aria-label="${list("steps")[2]}">${options(vibes, vibe)}</select> <select id="ps" aria-label="${list("steps")[3]}"><option value="-1">${t("any")}</option>${options(
    sizes.map((n) => n + " PAX"),
    size,
