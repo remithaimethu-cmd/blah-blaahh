@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "jpeg-js": "^0.4.4",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node standalone.cjs",
+    "preview": "vite preview",
+    "test": "node check.cjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

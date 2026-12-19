@@ -1,0 +1,850 @@
+[
+  {
+    "u": "https://sunbirdtours.lk/tours/",
+    "status": 200,
+    "title": "Our Tours – Sunbird Lanka Tours",
+    "sections": [
+      "Our Tours",
+      "Or choose a kind of trip",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/tours/beach-holidays/",
+    "status": 200,
+    "title": "Sri Lanka Beach Holidays – Sunbird Lanka Tours",
+    "sections": [
+      "Sri Lanka Beach Holidays",
+      "When are you travelling?",
+      "Other tour categories",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/",
+    "status": 200,
+    "title": "Sri Lanka Tour Packages & Private Drivers – Sunbird Lanka Tours",
+    "sections": [
+      "Sri Lanka,\nplanned around you.",
+      "Utmost content\nin tourism.",
+      "Start with a route, make it yours.",
+      "DESTINATIONS\nPlaces our guests love",
+      "What our guests say",
+      "There is always a sunny side",
+      "Take the train to Ella",
+      "Your Sri Lanka, planned around you.",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/tours/safari-wildlife/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Sri Lanka Safari &amp; Wildlife Tours",
+      "When are you travelling?",
+      "Other tour categories",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/tours/family-holidays/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Sri Lanka Family Holidays",
+      "When are you travelling?",
+      "Other tour categories",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/tours/culture-heritage/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Sri Lanka Culture &amp; Heritage Tours",
+      "When are you travelling?",
+      "Other tour categories",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/tours/adventure-hiking/",
+    "status": 200,
+    "title": "Sri Lanka Adventure & Hiking Tours – Sunbird Lanka Tours",
+    "sections": [
+      "Sri Lanka Adventure & Hiking Tours",
+      "When are you travelling?",
+      "Other tour categories",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/tours/honeymoon-luxury/",
+    "status": 200,
+    "title": "Sri Lanka Honeymoon & Luxury Tours – Sunbird Lanka Tours",
+    "sections": [
+      "Sri Lanka Honeymoon & Luxury Tours",
+      "When are you travelling?",
+      "Other tour categories",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/tours/ayurveda-wellness/",
+    "status": 200,
+    "title": "Sri Lanka Ayurveda & Wellness Tours – Sunbird Lanka Tours",
+    "sections": [
+      "Sri Lanka Ayurveda & Wellness Tours",
+      "When are you travelling?",
+      "Other tour categories",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/destinations/",
+    "status": 200,
+    "title": "Explore Sri Lanka – Sunbird Lanka Tours",
+    "sections": [
+      "Explore Sri Lanka",
+      "Where would you like to go?",
+      "Region by region",
+      "Places that share a story",
+      "Not sure where to start?",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/best-time-to-visit-sri-lanka/",
+    "status": 200,
+    "title": "Best Time to Visit Sri Lanka – Sunbird Lanka Tours",
+    "sections": [
+      "Best Time to Visit Sri Lanka",
+      "There is always a sunny side",
+      "See your days on the island",
+      "Sri Lanka, month by month",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/transport-and-stays/",
+    "status": 200,
+    "title": "Comfort Travel – Sunbird Lanka Tours",
+    "sections": [
+      "Comfort Travel",
+      "Comfort Travelling at an Affordable Price",
+      "Stay Where Luxury Meets Authentic Sri Lankan Charm",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/blog/",
+    "status": 200,
+    "title": "Blog – Sunbird Lanka Tours",
+    "sections": [
+      "Blog",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/about-us/",
+    "status": 200,
+    "title": "About Us – Sunbird Lanka Tours",
+    "sections": [
+      "Utmost content\nin tourism.",
+      "Where every journey feels like home",
+      "Tea, mist and winding roads",
+      "Planning Sri Lanka by hand",
+      "Rohana Hettiarachchi",
+      "The blue train through the hills",
+      "Why travel with Sunbird Lanka?",
+      "Where elephants still roam free",
+      "Leave only footprints",
+      "Golden evenings by the sea",
+      "What our guests say",
+      "Your journey starts here",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/mice/",
+    "status": 200,
+    "title": "MICE – Meetings, Incentives, Conferences & Events – Sunbird Lanka Tours",
+    "sections": [
+      "MICE – Meetings, Incentives, Conferences & Events",
+      "Top Paradise Destinations for MICE",
+      "Why Choose Us for Your MICE Events?",
+      "Our Services",
+      "Let’s Plan Your Next Event",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/contact-us/",
+    "status": 200,
+    "title": "Contact Us – Sunbird Lanka Tours",
+    "sections": [
+      "Contact Us",
+      "Our Contact Information",
+      "Plan Your Trip",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/adventure-nature-based-tours/",
+    "status": 200,
+    "title": "Adventure, Culture & Nature Escape – Sunbird Lanka Tours",
+    "sections": [
+      "Adventure, Culture & Nature Escape",
+      "Day by day",
+      "Journey highlights",
+      "Insightful tips",
+      "FAQ",
+      "Guests who travelled with us",
+      "Enquire about the Adventure, Culture & Nature Escape",
+      "More tours",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/travel-agents/",
+    "status": 200,
+    "title": "Sri Lanka DMC for Travel Agents & Tour Operators – Sunbird Lanka Tours",
+    "sections": [
+      "For Travel Agents",
+      "Your own team on the ground in Sri Lanka",
+      "Become a partner",
+      "Talk to us directly",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/cultural-heritage-tour/",
+    "status": 200,
+    "title": "Cultural & Heritage Tour – Sunbird Lanka Tours",
+    "sections": [
+      "Cultural & Heritage Tour",
+      "Day by day",
+      "Journey highlights",
+      "Insightful tips",
+      "FAQ",
+      "Guests who travelled with us",
+      "Enquire about the Cultural & Heritage Tour",
+      "More tours",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/north-east-cost-tour/",
+    "status": 200,
+    "title": "North & East Coast Tour – Sunbird Lanka Tours",
+    "sections": [
+      "North & East Coast Tour",
+      "Day by day",
+      "Journey highlights",
+      "Insightful tips",
+      "FAQ",
+      "Guests who travelled with us",
+      "Enquire about the North & East Coast Tour",
+      "More tours",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/sports-based-tour/",
+    "status": 200,
+    "title": "Sports-Based Tour – Sunbird Lanka Tours",
+    "sections": [
+      "Sports-Based Tour",
+      "Day by day",
+      "Journey highlights",
+      "Insightful tips",
+      "FAQ",
+      "Guests who travelled with us",
+      "Enquire about the Sports-Based Tour",
+      "More tours",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/sustainable-tour-itinerary/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Sustainable Tour",
+      "Day by day",
+      "Journey highlights",
+      "💡 insightful tips for the eco-traveler",
+      "FAQ",
+      "Guests who travelled with us",
+      "Enquire about the Sustainable Tour",
+      "More tours",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/wellness-tour-itinerary/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Wellness Tour",
+      "Day by day",
+      "Journey highlights",
+      "Insightful tips",
+      "FAQ",
+      "Guests who travelled with us",
+      "Enquire about the Wellness Tour",
+      "More tours",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/destinations/sigiriya/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Sigiriya",
+      "What to see in Sigiriya",
+      "Hidden gems",
+      "Good to know",
+      "Tours that visit Sigiriya",
+      "More in the Cultural Triangle",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/destinations/nuwara-eliya/",
+    "status": 200,
+    "title": "Nuwara Eliya, Sri Lanka – Sunbird Lanka Tours",
+    "sections": [
+      "Nuwara Eliya",
+      "What to see in Nuwara Eliya",
+      "Hidden gems",
+      "Good to know",
+      "Tours that visit Nuwara Eliya",
+      "More in the hill country",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/destinations/ella/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Ella",
+      "What to see in Ella",
+      "Hidden gems",
+      "Good to know",
+      "Tours that visit Ella",
+      "More in the hill country",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/destinations/yala/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Yala",
+      "What to see in Yala",
+      "Good to know",
+      "Tours that visit Yala",
+      "More wildlife parks",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/destinations/mirissa/",
+    "status": 200,
+    "title": "Mirissa, Sri Lanka – Sunbird Lanka Tours",
+    "sections": [
+      "Mirissa",
+      "What to see in Mirissa",
+      "Hidden gems",
+      "Good to know",
+      "Tours that visit Mirissa",
+      "More along the coast",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/destinations/galle/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Galle",
+      "What to see in Galle",
+      "Hidden gems",
+      "Good to know",
+      "Tours that visit Galle",
+      "More along the coast",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/bird-watching-tour/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Bird Watching Tour",
+      "Day by day",
+      "Journey highlights",
+      "Insightful tips",
+      "FAQ",
+      "Guests who travelled with us",
+      "Enquire about the Bird Watching Tour",
+      "More tours",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/family-tour/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Family Tour",
+      "Day by day",
+      "Journey highlights",
+      "Insightful tips",
+      "FAQ",
+      "Families who travelled with us",
+      "Enquire about the Family Tour",
+      "More tours",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/luxury-bespoke-tour/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Luxury Bespoke Tour",
+      "Day by day",
+      "Journey highlights",
+      "Insightful tips",
+      "FAQ",
+      "Couples who travelled with us",
+      "Enquire about the Luxury Bespoke Tour",
+      "More tours",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/romantic-central-southern-beaches/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Romantic Central &amp; Southern Beaches",
+      "Day by day",
+      "Journey highlights",
+      "Insightful tips",
+      "FAQ",
+      "Couples who travelled with us",
+      "Enquire about the Romantic Central &amp; Southern Beaches",
+      "More tours",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/negombo-lagoon-day-tour/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Negombo Lagoon Day Tour",
+      "Tour highlights – not to miss!",
+      "Things you'll experience",
+      "FAQ",
+      "Families who travelled with us",
+      "Enquire about the Negombo Lagoon Day Tour",
+      "More tours",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/best-time-to-visit-sri-lanka/december/",
+    "status": 200,
+    "title": "Sri Lanka in December: Weather, Where to Go and What’s On – Sunbird Lanka Tours",
+    "sections": [
+      "Sri Lanka in December",
+      "Is December a good time to visit Sri Lanka?",
+      "Where the sun is in December",
+      "Rain and temperature in December",
+      "Where to go in December",
+      "What’s on in December",
+      "Tours at their best in December",
+      "December questions",
+      "Ayubowan."
+    ],
+    "nav": true,
+    "footer": true,
+    "motion": 0,
+    "utilities": [
+      "Open the Tours menu",
+      "Open the Destinations menu",
+      "Open the Travel guide menu",
+      "Open the About us menu",
+      "Language",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/ella-train/",
+    "status": 200,
+    "nav": true,
+    "footer": false,
+    "sections": [
+      "Take the train to Ella",
+      "Put the train to Ella in your trip"
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/privacy-policy/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Privacy Policy",
+      "01Who we are",
+      "02What we collect",
+      "03Why we use it",
+      "04Who we share it with",
+      "05Sending it abroad",
+      "06How long we keep it",
+      "07Keeping it safe",
+      "08Your rights",
+      "09Children"
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/cookie-policy/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Cookie Policy",
+      "01Cookies we need",
+      "02Statistics (optional)",
+      "03Ads (optional)",
+      "04Counting visits without cookies",
+      "05Your choice",
+      "06Questions?",
+      "Ayubowan."
+    ]
+  },
+  {
+    "u": "https://sunbirdtours.lk/booking-terms-conditions/",
+    "status": 200,
+    "nav": true,
+    "footer": true,
+    "sections": [
+      "Booking Terms &amp; Conditions",
+      "01Confirmation of booking",
+      "02Tour package inclusions",
+      "03Tour package exclusions",
+      "04Cancellation &amp; refund policy",
+      "05Travel safety &amp; force majeure",
+      "06Changes to itinerary",
+      "07Special requests",
+      "08Travel insurance",
+      "09Medical &amp; age considerations"
+    ]
+  }
+]
