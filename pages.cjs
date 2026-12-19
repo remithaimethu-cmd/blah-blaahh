@@ -23,3 +23,4 @@ for (const file of fs.readdirSync("site")) {
   if (/^index-[\w-]+\.(js|css)$/.test(file) && !files.includes(file))
     fs.unlinkSync("site/" + file);
 }
+require("./prerender.cjs");

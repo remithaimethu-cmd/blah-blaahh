@@ -1,8 +1,13 @@
+import planning from "./planning.txt?raw";
+import editorial from "./editorial.txt?raw";
+import restored from "./restored.txt?raw";
 import journeys from "./journeys.txt?raw";
 import additions from "./guide-strings.txt?raw";
 export const languages = ["en", "fr", "ru", "it", "es"];
 export const labels = ["English", "Français", "Русский", "Italiano", "Español"];
 const rows = `
+credits|Photography|Photographies|Фотографии|Fotografie|Fotografías
+areaView|Location view|Vue de la destination|Вид на местность|Vista della zona|Vista del destino
 nav|Tours;Destination;Travel Guide;About Us|Circuits;Destination;Guide de voyage;À propos|Туры;Направление;Путеводитель;О нас|Tour;Destinazione;Guida di viaggio;Chi siamo|Circuitos;Destino;Guía de viaje;Quiénes somos
 plan|Plan the Trip|Planifier le voyage|План поездки|Pianifica il viaggio|Planifica tu viaje
 language|Language|Langue|Язык|Lingua|Idioma
@@ -31,7 +36,6 @@ includes|Double Rooms · Breakfast + Dinner;Transport · Taxes|Chambres doubles 
 valid|Valid through 31 December 2027|Valable jusqu’au 31 décembre 2027|Действует до 31 декабря 2027 г.|Valido fino al 31 dicembre 2027|Válido hasta el 31 de diciembre de 2027
 guide|The island;by month|L’île;au fil des mois|Остров;по месяцам|L’isola;mese per mese|La isla;mes a mes
 guideHint|Choose a month, then tap a pin to explore.|Choisissez le mois puis touchez un repère.|Выберите месяц и нажмите на метку.|Scegli il mese e tocca un punto sulla mappa.|Elige un mes y toca un punto en el mapa.
-use|Add to postcard|Ajouter à la carte|Добавить в открытку|Aggiungi alla cartolina|Añadir a la postal
 activities|Walk the fort ramparts at sunset.;Watch for whales on a guided boat trip.;Climb the rock fortress before the heat.;Follow a guide through the tea gardens.;Try a surf lesson on the east coast.;Snorkel around the reefs of Pigeon Island.;Look for elephants on a park safari.;Visit the painted cave temples.;Explore the old town and its colourful markets.;Walk around the lake and visit the temple.;Look for leopards with a wildlife guide.;Visit the museum and explore the food stalls.|Parcourez les remparts au coucher du soleil.;Observez les baleines en bateau avec un guide.;Gravissez le rocher avant la chaleur.;Visitez les plantations de thé avec un guide.;Essayez le surf sur la côte est.;Explorez les récifs de Pigeon Island avec masque et tuba.;Partez en safari à la recherche des éléphants.;Visitez les grottes ornées de fresques.;Explorez la vieille ville et ses marchés colorés.;Faites le tour du lac et visitez le temple.;Cherchez des léopards avec un guide.;Visitez le musée et goûtez les spécialités de rue.|Прогуляйтесь по стенам форта на закате.;Отправьтесь на лодке с гидом наблюдать за китами.;Поднимитесь на скалу до наступления жары.;Погуляйте с гидом по чайным плантациям.;Возьмите урок сёрфинга на восточном побережье.;Поплавайте с маской у рифов острова Пиджен.;Понаблюдайте за слонами на сафари.;Посетите расписные пещерные храмы.;Изучите старый город и яркие рынки.;Обойдите озеро и посетите храм.;Ищите леопардов с опытным гидом.;Посетите музей и попробуйте уличную еду.|Passeggia sui bastioni al tramonto.;Osserva le balene in barca con una guida.;Sali sulla rocca prima che faccia caldo.;Visita le piantagioni di tè con una guida.;Prova il surf sulla costa orientale.;Fai snorkeling tra le barriere di Pigeon Island.;Cerca gli elefanti con un safari nel parco.;Visita i templi rupestri dipinti.;Esplora la città vecchia e i mercati colorati.;Passeggia intorno al lago e visita il tempio.;Cerca i leopardi con una guida.;Visita il museo e assaggia il cibo di strada.|Pasea por las murallas al atardecer.;Observa ballenas en barco con un guía.;Sube a la fortaleza antes de que apriete el calor.;Recorre los jardines de té con un guía.;Prueba el surf en la costa este.;Haz esnórquel en los arrecifes de Pigeon Island.;Busca elefantes en un safari por el parque.;Visita los templos rupestres pintados.;Explora el casco antiguo y sus mercados.;Rodea el lago y visita el templo.;Busca leopardos con un guía de fauna.;Visita el museo y prueba la comida callejera.
 about|We’re Trip Sri Lanka|Nous sommes Trip Sri Lanka|Мы — Trip Sri Lanka|Siamo Trip Sri Lanka|Somos Trip Sri Lanka
 bio|Our local team plans private journeys around your interests. Tell us what you’d love to see, and we’ll help you choose the stops, stays and pace.|Notre équipe locale conçoit des voyages privés selon vos envies. Racontez-nous vos rêves et nous vous aiderons à choisir les étapes, les hébergements et le rythme.|Наша местная команда создаёт частные туры по вашим интересам. Расскажите о своих планах, и мы поможем выбрать маршрут, отели и темп поездки.|Il nostro team locale crea viaggi privati su misura. Raccontaci cosa vorresti vedere e ti aiuteremo a scegliere tappe, alloggi e ritmo.|Nuestro equipo local organiza viajes privados a medida. Cuéntanos qué quieres conocer y te ayudaremos a elegir las paradas, el alojamiento y el ritmo.
@@ -44,9 +48,6 @@ stayHint|Choose a stay for your enquiry.|Choisissez un hébergement pour votre d
 concierge|Island concierge|Conciergerie|Консьерж|Concierge|Conserjería
 ask|Ask us about routes, stays or your travel dates.|Parlons itinéraires, hébergements et dates.|Спросите нас о маршрутах, отелях или датах.|Chiedici informazioni su itinerari, alloggi o date.|Pregúntanos por rutas, alojamiento o fechas.
 time|Daytime;Nighttime|Jour;Nuit|День;Ночь|Giorno;Notte|Día;Noche
-card|Send a postcard|Envoyer une carte|Отправить открытку|Invia una cartolina|Envía una postal
-hint|Tap the highlighted words and pick 2–3 stickers.|Touchez les mots surlignés et choisissez 2 à 3 autocollants.|Нажмите на выделенные слова и выберите 2–3 наклейки.|Tocca le parole evidenziate e scegli 2–3 adesivi.|Toca las palabras resaltadas y elige 2 o 3 pegatinas.
-letter|Dear Trip Sri Lanka,;I’m planning a trip.;From;to|Bonjour Trip Sri Lanka,;Je prépare un voyage.;Du;au|Здравствуйте, Trip Sri Lanka!;Планирую поездку.;С;по|Ciao Trip Sri Lanka,;Vorrei organizzare un viaggio.;Dal;al|Hola, Trip Sri Lanka:;Quiero organizar un viaje.;Del;al
 any|Any size|Taille libre|Любой размер|Qualsiasi numero|Cualquier tamaño
 send|Email;Copy;Copied!;Select and copy|E-mail;Copier;Copié !;Sélectionner et copier|Почта;Копировать;Скопировано!;Выберите и скопируйте|Email;Copia;Copiato!;Seleziona e copia|Correo;Copiar;¡Copiado!;Seleccionar y copiar
 error|Choose at least two stickers.;Choose both dates with departure after arrival.|Choisissez au moins deux autocollants.;Sélectionnez les deux dates dans l’ordre.|Выберите хотя бы две наклейки.;Укажите обе даты в правильном порядке.|Scegli almeno due adesivi.;Scegli entrambe le date in ordine.|Elige al menos dos pegatinas.;Elige ambas fechas en orden.
@@ -56,6 +57,9 @@ stickers|Tuk-tuk;Train;Elephant;Sigiriya;Whale;Lighthouse;Tea;Lotus;Peacock;Bird
   .split("\n");
 rows.push(...journeys.trim().split(/\r?\n/));
 rows.push(...additions.trim().split(/\r?\n/));
+rows.push(...planning.trim().split(/\r?\n/));
+rows.push(...editorial.trim().split(/\r?\n/));
+rows.push(...restored.trim().split(/\r?\n/));
 const dictionary = new Map(
   rows.map((row) => {
     const [key, ...values] = row.split("|");
@@ -74,3 +78,4 @@ export function translate(lang: string, key: string) {
   if (!value) throw Error("Missing translation " + key);
   return value;
 }
+

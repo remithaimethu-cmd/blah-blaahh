@@ -574,18 +574,8 @@ button:disabled {
   opacity: 0.45;
   cursor: default;
 }
-.letter {
-  font: 700 27px/1.8 Caveat;
-  border-top: 2px dashed;
-  padding-top: 10px;
-}
-.letter :is(input, select) {
-  border: 0;
-  border-radius: 6px;
-  background: #ffe09a;
-  font: 700 16px "DM Sans";
-  padding: 6px;
-}
+
+
 #summary {
   font-size: 14px;
 }
@@ -774,9 +764,7 @@ button:disabled {
   #picks img {
     height: 32px;
   }
-  .letter {
-    font-size: 22px;
-  }
+  
 }
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -857,9 +845,7 @@ header nav {
   font-size: 15px;
   font-weight: 700;
 }
-.language i {
-  font-size: 11px;
-}
+
 .language select {
   position: absolute;
   inset: 0;
@@ -901,8 +887,6 @@ header nav {
 .btn,
 .help,
 .choices .selected,
-.letter select,
-.letter input,
 #picks [aria-pressed="true"] {
   color: #241f1c;
   border-color: var(--line);
@@ -1566,12 +1550,7 @@ header [aria-current] {
   padding: clamp(16px, 2vw, 28px);
   min-width: 0;
 }
-#stories .badge {
-  font-size: 13px;
-  border: 1px solid;
-  padding: 4px 12px;
-  border-radius: 28px;
-}
+
 blockquote {
   font: italic 700 clamp(24px, 2vw, 31px)/1.1 Fraunces;
   margin: 22px 0 0;
@@ -2036,10 +2015,7 @@ footer .brand img {
   width: 43px;
   height: 36px;
 }
-#stories .badge {
-  font-size: 12px;
-  padding: 3px 7px;
-}
+
 .sourceLine {
   justify-content: space-between;
   width: 100%;

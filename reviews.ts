@@ -24,7 +24,6 @@ export function mountReviews(lang: string, show: (content: string) => void) {
     r.rating
       ? `<span class="rating" aria-label="${r.rating} / 5">${"★".repeat(r.rating)}</span>`
       : `<span class="noRating">${feedback[1]}</span>`;
-  const attribution = (r: Review) => (r.text ? r.source : feedback[4]);
   const by = (r: Review) =>
     [r.country, r.year, r.legacy === null ? "" : words("context")[r.legacy]]
       .filter(Boolean)
@@ -36,13 +35,13 @@ export function mountReviews(lang: string, show: (content: string) => void) {
  <div class="viewport" tabindex="0" role="region" aria-label="${translate(lang, "reviews")}"><div class="belt">${reviews
    .map(
      (r, i) => `<article>
- <div class="sourceLine"><span class="badge">${attribution(r)}</span>${rating(r)}</div>
- ${r.text ? `<p class="fullSnippet" lang="en">${escape(r.text)}</p><button data-read="${i}" class="readReview">${feedback[0]} ↗</button>` : `<blockquote lang="en">“${r.excerpt}”</blockquote><p>${words("summary")[r.legacy!]}</p><small>${feedback[2]}</small>`}
+ <div class="sourceLine">${rating(r)}</div>
+ ${r.text ? `<p class="fullSnippet" lang="en">${escape(r.text)}</p><button data-read="${i}" class="readReview">${feedback[0]}</button>` : `<blockquote lang="en">“${r.excerpt}”</blockquote><p>${words("summary")[r.legacy!]}</p><small>${feedback[2]}</small>`}
  <div class="byline"><b>${escape(r.name)}</b><div>${by(r)}</div></div>
  </article>`,
    )
    .join("")}</div></div>
- <div class="pages"></div><p class="note">${feedback[3]}</p>`;
+ <div class="pages"></div>`;
   const viewport = root.querySelector<HTMLElement>(".viewport")!,
     belt = root.querySelector<HTMLElement>(".belt")!,
     pages = root.querySelector<HTMLElement>(".pages")!;
@@ -82,7 +81,7 @@ export function mountReviews(lang: string, show: (content: string) => void) {
     if (b?.dataset.read !== undefined) {
       const r = reviews[+b.dataset.read];
       show(
-        `<div class="reviewPage"><small>${attribution(r)}</small><h3>${escape(r.name)}</h3>${rating(r)}<p>${by(r)}</p><p lang="en">${escape(r.text)}</p></div>`,
+        `<div class="reviewPage"><h3>${escape(r.name)}</h3>${rating(r)}<p>${by(r)}</p><p lang="en">${escape(r.text)}</p></div>`,
       );
     }
     if (b?.dataset.move) move(+b.dataset.move);

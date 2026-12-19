@@ -1,0 +1,352 @@
+[hidden] {
+  display: none !important;
+}
+.dropdown {
+  position: relative;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.dropdown summary {
+  list-style: none;
+  white-space: nowrap;
+}
+.dropdown summary::-webkit-details-marker {
+  display: none;
+}
+.dropdown summary::marker {
+  content: "";
+}
+.dropdown[open] > summary {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--teal);
+}
+.dropdown > div {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: -20px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  padding: 12px;
+  border-radius: 19px;
+  box-shadow: 3px 4px var(--ink);
+  min-width: 245px;
+  max-height: 70vh;
+  overflow: auto;
+}
+.dropdown a {
+  display: block;
+  white-space: normal;
+  padding: 7px 10px;
+  border-radius: 10px;
+}
+.dropdown a:hover,
+.tags a:hover,
+.tags label:has(:checked) {
+  background: #e9b949;
+  color: #2b2623;
+}
+.drawer .dropdown > div {
+  position: static;
+  box-shadow: none;
+  border: none;
+  font-size: 1rem;
+  max-height: none;
+}
+.journal,
+.dossier {
+  overflow-wrap: anywhere;
+}
+.journal {
+  padding-block: 48px 80px;
+}
+.journal h1 {
+  font-size: clamp(38px, 6vw, 82px);
+  max-width: 100%;
+  margin: 22px 0 35px;
+  line-height: 1.1;
+}
+.journal h2 {
+  font-size: clamp(26px, 4vw, 44px);
+}
+.journal h3 {
+  font-size: 26px;
+  margin: 12px 0;
+}
+.journal p {
+  max-width: 65ch;
+}
+.journal a,
+.dossier a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--teal);
+}
+.tiles,
+.pairs,
+.spread {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 22px;
+  margin: 22px 0;
+}
+.spread {
+  grid-template-columns: 1.6fr 1fr;
+  align-items: start;
+}
+.tile,
+.answer,
+#summary {
+  padding: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 2px 3px var(--ink);
+  min-width: 0;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+.tile .btn {
+  margin-top: auto;
+}
+.journal .scenePhoto {
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: transform 0.3s;
+}
+.tile:hover img {
+  transform: scale(0.97) rotate(-1deg);
+}
+
+.trace {
+  display: block;
+  width: min(100%, 210px);
+  margin: auto;
+  background: #3fa7b522;
+  border-radius: 48% 52% 44% 56%;
+}
+.answer {
+  margin: 12px 0;
+  padding: 16px 20px;
+}
+.answer[open] summary {
+  margin-bottom: 12px;
+}
+.tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 18px 0;
+  justify-content: center;
+}
+.tags a,
+.tags label {
+  padding: 7px 13px;
+  border: 1px solid;
+  border-radius: 24px;
+  font-size: 0.92rem;
+}
+.journal input,
+.journal select,
+#brief :is(input:not([type="checkbox"]), select) {
+  padding: 10px 12px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+}
+#brief input[type="checkbox"] {
+  accent-color: var(--teal);
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+}
+dialog.dossier {
+  width: min(94vw, 860px);
+  padding: clamp(16px, 4vw, 42px);
+  background: var(--card);
+}
+.dossier h3 {
+  font-size: clamp(25px, 4vw, 38px);
+  margin: 16px 0;
+}
+.dossier small {
+  display: block;
+  padding-right: 35px;
+}
+.pairs {
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.pairs label {
+  min-width: 0;
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+#summary {
+  white-space: pre-wrap;
+  font: inherit;
+  text-align: left;
+  border-style: dashed;
+  background: var(--paper);
+  margin: 20px 0;
+}
+#brief .btn,
+.journal .btn {
+  white-space: normal;
+}
+#brief [role="alert"] {
+  color: var(--ink);
+  font-weight: bold;
+}
+footer .footerGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .spread,
+  .pairs {
+    grid-template-columns: 1fr;
+  }
+  .journal {
+    padding-block: 28px;
+  }
+  .tile {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover img {
+    transform: none;
+  }
+}
+@media print {
+  body:has(.dossier[open]) main,
+  .dossier :is(.close, #first, #second, .actions, #send) {
+    display: none !important;
+  }
+  body:has(dialog[open]) {
+    overflow: visible !important;
+  }
+  dialog.dossier[open] {
+    display: block;
+    position: static;
+    overflow: visible;
+    max-height: none;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    color: #222;
+    background: white;
+  }
+  dialog::backdrop {
+    background: none;
+  }
+  #summary {
+    color: #222;
+    background: white;
+    box-shadow: none;
+    font-size: 11pt;
+  }
+}
+
+#feedback textarea {
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid;
+  width: 100%;
+  min-height: 150px;
+  font: inherit;
+}
+#fairIndex {
+  display: block;
+  max-width: 100%;
+}
+.journal .tile a {
+  overflow-wrap: anywhere;
+}
+.journal h1 {
+  margin-inline: 0;
+}
+.journal .tags label {
+  max-width: 100%;
+}
+.journal .tile > * {
+  max-width: 100%;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+footer .socials a.social {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  border: 1px solid;
+  border-radius: 50%;
+  font-size: 20px;
+  text-decoration: none;
+}
+footer .socials a.social:hover {
+  background: #e9b949;
+  color: #2b2623;
+}
+.journal .scenePhoto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8/5;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.vehicle {
+  width: 100%;
+  height: 125px;
+  background: var(--paper);
+  border-radius: 14px;
+  color: var(--ink);
+}
+.journal .credits {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+footer .copyright a {
+  margin-right: auto;
+  text-decoration: underline;
+}
+footer .copyright {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.journal img.scenePhoto {
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.journal .tile .areaView {
+  font-size: 0.86rem;
+  text-transform: none;
+  letter-spacing: normal;
+}

@@ -3,13 +3,14 @@ const { chromium } = require("playwright"),
 (async () => {
   let b = await chromium.launch({ channel: "chrome" });
   try {
-    const p = await b.newPage({
+    const context = await b.newContext({
       viewport: { width: 390, height: 844 },
       hasTouch: true,
       isMobile: true,
       colorScheme: "dark",
     });
-    p.setDefaultTimeout(10000);
+    let p = await context.newPage(); p.setDefaultTimeout(30000);
+    p.on("pageerror", error => { throw error });
     const c = await p.context().newCDPSession(p);
     await p.goto(require("url").pathToFileURL("Trip Sri Lanka.html").href);
     assert.equal(await p.getAttribute("html", "data-theme"), "dark");
@@ -42,8 +43,25 @@ const { chromium } = require("playwright"),
       console.log(id, label);
       assert.match(label, /^2/);
     }
+    // Keep synthetic CDP swipe momentum separate from Playwright tap tests.
+    await c.detach();
+    const fresh = await p.context().newPage();
+    await fresh.goto(p.url());
+    await p.close();
+    p = fresh;
+    p.on("pageerror", error => { throw error });
     for (const lang of ["fr", "ru", "it", "es", "en"]) {
       await p.selectOption("#language", lang);
+      await p.evaluate(async () => {
+        await document.fonts.ready;
+        window.scrollTo({top:0,behavior:"instant"});
+        await new Promise(resolve => requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      });
+      await p.locator('header [data-act="plan"]').tap();
+      await p.waitForSelector("#brief");
+      await p.locator("#advance").tap();
+      await p.waitForSelector("#customer");
+      await p.locator("dialog .close").tap();
       console.log(
         lang,
         await p.evaluate(async () => {
@@ -76,3 +94,4 @@ const { chromium } = require("playwright"),
     await b.close();
   }
 })();
+

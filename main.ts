@@ -1,3 +1,16 @@
+import { book, guideKey } from "./journal";
+import {
+  chosen,
+  pageKey,
+  href,
+  hotels,
+  product,
+  detail,
+  matchTour,
+  rates,
+} from "./products";
+import { brief } from "./dossier";
+import "./journal.css";
 import { media } from "./media";
 import "@fontsource/fraunces/latin-800.css";
 import "@fontsource/fraunces/latin-700-italic.css";
@@ -9,7 +22,7 @@ import "@fortawesome/fontawesome-free/css/solid.css";
 import "@fortawesome/fontawesome-free/css/brands.css";
 import "./style.css";
 import { explore, album, stops, current } from "./journeys";
-const brand = `<a href="#" class="brand"><img src="${media("brand.png")}" alt="Trip Sri Lanka"></a>`;
+const brand = `<a href="${href("")}" class="brand"><img src="${media("brand.png")}" alt="Trip Sri Lanka"></a>`;
 let spot = -1;
 
 const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
@@ -119,8 +132,8 @@ const sticker = (s: string) =>
     "<button",
     `<button aria-label="${label(s)}"`,
   );
-const sizes = [1, 2, 6],
-  prices = ["1,620", "1,440", "1,380"];
+const sizes = Object.keys(rates).map(Number),
+  prices = sizes.map((n) => rates[n].toLocaleString("en-US"));
 let slide = 0,
   vibe = 0,
   type = -1,
@@ -129,21 +142,20 @@ let slide = 0,
   period = new Date().getMonth(),
   pin = suggested(period),
   view = 0;
-let picks = ["tuk", "train"],
-  from = "",
-  to = "",
+let picks = ["tuk", "elephant"],
   hotel = -1,
-  visit = -1,
-  message = "";
+  visit = -1;
+
 let months: string[] = [],
   vibes: string[] = [],
   types: string[] = [],
   places: string[] = [];
 const ids = ["tours", "destinations", "guide", "about"];
-const nav = () =>
-  list("nav")
-    .map((name, i) => `<a href="#${ids[i]}">${name}</a>`)
-    .join("");
+const nav = () => book(lang).navigation;
+const root = !pageKey;
+for (const x of read("stops").split(",").filter(Boolean))
+  if (sites[+x]) stops.add(+x);
+
 const whats = `<a class="btn green" aria-label="WhatsApp" href="${wa}">${icon("whatsapp")}<span>WhatsApp</span></a>`;
 const plan = () =>
   button(t("plan") + " " + icon("arrow-right"), "plan", "btn coral");
@@ -171,26 +183,24 @@ function render() {
   const steps = list("steps"),
     links = list("links");
   $('meta[name="description"]').setAttribute("content", t("intro"));
-  const external = (href: string, text: string) =>
-    `<a href="${href}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`;
-  const operator = (slug: string, i: number) =>
-    external("https://serenevacation.com/" + slug, links[i]);
+  const social = (href: string, text: string) =>
+    `<a href="${href}" target="_blank" class="social" aria-label="${text}" rel="noopener noreferrer"><i aria-hidden="true" class="fa-brands fa-${text.toLowerCase()}"></i></a>`;
+  const journal = book(lang);
+  if (pageKey) document.title = journal.title + " | Trip Sri Lanka";
+  Object.assign(window, { pages: Object.keys(journal.titles) });
 
   $("main").innerHTML = `
 <header><div class="wrap">${brand}<nav>${nav()}</nav>
 <div class="tools"><button class="btn coral" data-act="plan" aria-label="${t("plan")}"><span>${t("plan")}</span>${icon("arrow-right")}${icon("map-location-dot")}</button>${whats}
-<label class="language">${lang.toUpperCase()} ${icon("angle-down")}<select id="language" aria-label="${t("language")}">${languages.map((l, i) => `<option value="${l}" ${l === lang ? "selected" : ""}>${labels[i]} (${l.toUpperCase()})</option>`).join("")}</select></label>
+<label class="language">${lang.toUpperCase()}<select id="language" aria-label="${t("language")}">${languages.map((l, i) => `<option value="${l}" ${l === lang ? "selected" : ""}>${labels[i]} (${l.toUpperCase()})</option>`).join("")}</select></label>
 <button id="theme" aria-label="${t("dark")}" data-act="theme"></button>
 <button aria-label="${t("menu")}" aria-haspopup="dialog" class="mobile" data-act="menu">${icon("bars")}</button></div></div></header>
-<section class="wrap hero"><div class="intro"><div class="eyebrow">${icon("location-dot")} ${t("tag")}</div>
+<section class="wrap hero"><div class="intro"><div class="eyebrow">${t("tag")}</div>
 <h1>Sri Lanka,<br><em>${t("headline")}<svg viewBox="0 0 400 32"><path fill="#E9B949" d="M1 24Q147 -15 399 13 Q342 12 311 15 Q369 14 395 22 Q182 7 6 31Z"/></svg></em>${sticker("sun")}</h1>
 <p>${t("intro")}</p>
-<div class="actions">${plan()}<a class="btn" href="#tours">${icon("compass")} ${t("explore")}</a></div>
+<div class="actions">${plan()}<a class="btn" href="${href("tours")}">${t("explore")}</a></div>
 <div class="trust">${list("trust")
-    .map(
-      (a, i) =>
-        `<span>${icon(["people-group", "route", "shield-heart"][i])} ${a}</span>`,
-    )
+    .map((a, i) => `<span>${a}</span>`)
     .join("")}</div></div>
 <div class="album"><img class="flagship" src="${media("flagship.png")}" alt="Trip Sri Lanka">
 <svg class="trail" viewBox="0 0 600 500"><path d="M5 155C180 95 30 0 35 90S360 0 542 108S480 320 591 378" stroke="#2B2623" stroke-width="2" stroke-dasharray="7 7" fill="none"/></svg>
@@ -207,7 +217,7 @@ ${row("1. " + steps[0], "types")}
 <h4>3. ${steps[2]}</h4><select aria-label="${steps[2]}" id="interest"></select>
 ${row("4. " + steps[3], "sizes")}${button(t("reset"), "reset", "link")}</div>
 <article class="ticket"><div class="banner"><img loading="lazy" class="scene" src="${photoUrl(1)}" alt="${places[1]}">${sticker("peacock")}</div><div class="pad"><small>${t("private")}</small><h3>Best of Sri Lanka</h3><div id="quote" aria-live="polite"></div>
-<p>${list("includes").join("<br>")}</p>${t("valid")}<div class="actions">${plan()}</div></div></article></section>
+<p>${list("includes").join("<br>")}</p>${t("valid")}<p>${t("termsFlag")}</p>${journal.a(product(0))}<div class="actions">${plan()}</div></div></article></section>
 <section class="wrap center" id="guide"><small>${list("nav")[2]}</small><h2>${list("guide")[0]} <em>${list("guide")[1]}</em></h2><p>${t("guideHint")}</p>
 <div class="choices" id="months"></div>
 <div id="modes" class="choices"></div><div id="insights"></div></section>
@@ -217,20 +227,63 @@ ${row("4. " + steps[3], "sizes")}${button(t("reset"), "reset", "link")}</div>
 <section class="wrap center" id="reviews"><h2>${t("reviews")}</h2><div id="stories"></div></section>
 <section class="wrap" id="fairs"><div><small>${list("albumTitle")[5]}</small><h2>${t("fairs")}</h2><p>${fairs.join(" · ")}</p></div><div id="tradeBook"></div></section>
 <footer><div class="wrap footerGrid">
-<div id="contact">${brand}<b>Serene Vacations Lanka (Pvt) Ltd.</b><address>Marine City Business Complex,<br>No. 46, 1/8, First Floor, Station Road,<br>Dehiwala, Sri Lanka</address><a href="tel:+94773507005">${phone}</a><a href="mailto:${mail}">${mail}</a>${whats}</div>
-<div><h3>${t("sitemap")}</h3><a href="#">${links[0]}</a>${nav()}${operator("about-us", 1)}<a href="#destinations">${links[2]}</a>${operator("global-escapes", 3)}<a href="#contact">${links[4]}</a>${operator("faq", 5)}</div>
-<div><h3>${links[14]}</h3>${button(links[6], "hotels")}<a href="#travelers">${list("albumTitle")[1]}</a><a href="#reviews">${t("reviews")}</a><a href="#fairs">${t("fairs")}</a>${button(t("plan"), "plan")}${operator("payment-policy", 9)}${operator("privacy-policy", 10)}${operator("terms-conditions", 11)}</div>
-<div><h3>${links[7]}</h3>${external("https://facebook.com/serenevacations", "Facebook")}${external("https://www.linkedin.com/company/svacationslanka/", "LinkedIn")}${external("https://www.google.com/search?q=serene+vacations", "Google")}${external("https://www.instagram.com/tripsrilanka/?hl=en", "Instagram")}<h4>${links[8]}</h4><a class="mailRequest" href="mailto:${mail}?subject=${encodeURIComponent(links[12])}&body=${encodeURIComponent(links[8] + " — Trip Sri Lanka")}">${links[12]} ↗</a></div></div>
-<div class="copyright wrap">© ${new Date().getFullYear()} Trip Sri Lanka</div></footer>
+<div id="contact">${brand}<b>Trip Sri Lanka</b><address>Marine City Business Complex,<br>No. 46, 1/8, First Floor, Station Road,<br>Dehiwala, Sri Lanka</address><a href="tel:+94773507005">${phone}</a><a href="mailto:${mail}">${mail}</a>${whats}</div>
+${journal.footer}
+
+<div><h3>${links[7]}</h3><div class="socials">${social("https://facebook.com/serenevacations", "Facebook")}${social("https://www.linkedin.com/company/svacationslanka/", "LinkedIn")}${social("https://www.google.com/search?q=Trip+Sri+Lanka+Dehiwala", "Google")}${social("https://www.instagram.com/tripsrilanka/?hl=en", "Instagram")}</div><h4>${links[8]}</h4><a class="mailRequest" href="mailto:${mail}?subject=${encodeURIComponent(links[12])}&body=${encodeURIComponent(links[8] + " — Trip Sri Lanka")}">${links[12]}</a></div></div>
+<div class="copyright wrap"><a href="${href("photography")}">${t("credits")}</a> © ${new Date().getFullYear()} Trip Sri Lanka</div></footer>
 <button class="help" aria-label="${t("concierge")}" data-act="help">${icon("comments")}</button>`;
+  if (pageKey) {
+    const keep: Record<string, string> = {
+      about: "about",
+      reviews: "reviews",
+      gallery: "travelers",
+      "travel-fairs": "fairs",
+      [guideKey]: "guide",
+      destinations: "destinations",
+    };
+    document.querySelectorAll("main>section,main>.wave").forEach((e) => {
+      if (!keep[pageKey] || e.id !== keep[pageKey]) e.remove();
+    });
+    $("header").insertAdjacentHTML("afterend", journal.html());
+  }
   theme();
-  photos();
+  if (pageKey) {
+    const desc =
+      journal.title + " | " + ($(".journal p")?.textContent || t("intro"));
+    $('meta[name="description"]').setAttribute("content", desc.slice(0, 170));
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute("content", document.title);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", desc.slice(0, 170));
+  }
+  if (root) photos();
   build();
-  guide();
-  mountReviews(lang, openPanel);
-  album(lang, 0, art, openPanel);
-  album(lang, 1, art, openPanel);
+  if ($("#guide")) guide();
+  if ($("#stories")) mountReviews(lang, openPanel);
+  if ($("#travelBook")) album(lang, 0, art, openPanel);
+  if ($("#tradeBook")) {
+    album(lang, 1, art, openPanel);
+    $("#fairs p").insertAdjacentHTML(
+      "afterend",
+      `<label>${t("fairs")}<select id="fairIndex">${options(fairs, 10)}</select></label><p id="fairNote" aria-live="polite"></p>`,
+    );
+    const select = $("#fairIndex") as HTMLSelectElement;
+    const note = () => {
+      $("#fairNote").textContent =
+        select.value === "10"
+          ? "Serene Vacations Lanka · Singapore 2026"
+          : select.selectedOptions[0].text + " · " + list("logistics")[7];
+      $("#tradeBook").hidden = select.value !== "10";
+    };
+    select.onchange = note;
+    note();
+  }
   observe();
+  if (!$("#vibes")) return;
+
   let start = 0;
   $("#vibes").ontouchstart = (e) => (start = e.touches[0].clientX);
   $("#vibes").ontouchend = (e) => {
@@ -273,6 +326,8 @@ function photos() {
     .join("");
 }
 function build() {
+  save("stops", [...stops].join(","));
+  if (!$("#vibes")) return;
   $("#vibes").innerHTML = vibes
     .map((v, i) =>
       button(
@@ -287,6 +342,33 @@ function build() {
     .join("");
   spot = current(vibe, spot);
   $("#idea").innerHTML = explore(lang, vibe, spot, months, art);
+  const j = book(lang);
+  $("#idea").insertAdjacentHTML(
+    "beforeend",
+    '<div class="tags">' +
+      j.a(detail(sites[spot][0])) +
+      j.a(product(matchTour[vibe])) +
+      j.button(matchTour[vibe], 'data-place="' + sites[spot][0] + '"') +
+      "</div>",
+  );
+  const frame = $("#idea .window");
+  let swipe = 0;
+  frame.ontouchstart = (e) => (swipe = e.touches[0].clientX);
+  frame.ontouchend = (e) => {
+    const d = swipe - e.changedTouches[0].clientX;
+    if (Math.abs(d) > 45) {
+      const tabs = Array.from(
+        document.querySelectorAll<HTMLButtonElement>(".destTabs button"),
+      );
+      tabs[
+        (tabs.findIndex((x) => x.matches("[aria-pressed=true]")) +
+          Math.sign(d) +
+          tabs.length) %
+          tabs.length
+      ].click();
+    }
+  };
+  if (!root) return;
   $("#types").innerHTML = choices(types, type, "type");
   $("#month").innerHTML =
     '<option value="-1">' + t("flex") + "</option>" + options(months, month);
@@ -315,9 +397,22 @@ function build() {
 }
 
 function guide() {
+  if (!$("#guide")) return;
   $("#months").innerHTML = choices(months, period, "period");
   $("#modes").innerHTML = choices(list("modes"), view, "mode");
+  if (!$("#insights")) return;
   $("#insights").innerHTML = atlas(lang, months, period, pin, view, art);
+  const j = book(lang);
+  $("#insights").insertAdjacentHTML(
+    "beforeend",
+    '<div class="tags">' +
+      j.a(detail(sites[pin][0])) +
+      j.a(product(matchTour[sites[pin][4]])) +
+      j.a("hotels") +
+      "</div><p>" +
+      t("climateNote") +
+      " · WMO / JICA / DWD · 1961–1990</p>",
+  );
 }
 function openPanel(content: string, drawer = false) {
   dialog.className = drawer ? "drawer" : "";
@@ -331,36 +426,34 @@ function openPanel(content: string, drawer = false) {
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
-function postcard() {
-  const l = list("letter");
-  openPanel(`<img class="secondary" src="${media("brand.png")}" alt="Trip Sri Lanka"><h3>${t("card")}</h3>${t("hint")}
- <div id="picks"></div><div class="letter">${l[0]}<br>${l[1]} <select id="pv" aria-label="${list("steps")[2]}">${options(vibes, vibe)}</select> <select id="ps" aria-label="${list("steps")[3]}"><option value="-1">${t("any")}</option>${options(
-   sizes.map((n) => n + " PAX"),
-   size,
- )}</select><br>${l[2]} <input aria-label="${l[2]}" id="from" type="date" value="${from}"> ${l[3]} <input aria-label="${l[3]}" type="date" id="to" value="${to}">.</div>
- <p id="summary"></p><div id="send" aria-live="polite"></div>`);
-  summary();
+function dossier(
+  i = chosen >= 0
+    ? chosen
+    : pageKey === "private-chauffeur"
+      ? 7
+      : pageKey === "airport-transfers"
+        ? 8
+        : 0,
+  b?: HTMLButtonElement,
+) {
+  brief(
+    lang,
+    openPanel,
+    i,
+    vibe,
+    sizes[size],
+    months[month],
+    b?.dataset.hotel ? hotels[+b.dataset.hotel] : list("stays")[hotel],
+    [...picks],
+    stamps,
+    types[type],
+    b?.dataset.place,
+    b?.dataset.days,
+    b?.dataset.route,
+    b?.dataset.car,
+  );
 }
-function summary() {
-  $("#picks").innerHTML = stamps
-    .map(
-      (s) =>
-        `<button data-act="pick ${s}" aria-label="${label(s)}" aria-pressed="${picks.includes(s)}" ${picks.length === 3 && !picks.includes(s) ? "disabled" : ""}>${art(s)}</button>`,
-    )
-    .join("");
-  message = `${list("letter")[0]} ${list("letter")[1]} Best of Sri Lanka · ${[types[type], size < 0 ? t("any") : sizes[size] + " PAX", vibes[vibe], from || months[month] || t("flex"), to ? "→ " + to : "", list("stays")[hotel], ...[...stops].filter((i) => i !== visit).map((i) => sites[i][0]), visit >= 0 ? sites[visit][0] + " — " + list(month < 0 || inSeason(sites[visit], month) ? "activities" : "extras")[visit] : "", picks.map(label).join(", ")].filter(Boolean).join(" · ")}`;
-  $("#summary").textContent = message;
-  const error =
-    picks.length < 2
-      ? list("error")[0]
-      : (from || to) && (!from || !to || to <= from)
-        ? list("error")[1]
-        : "";
-  const encoded = encodeURIComponent(message);
-  $("#send").innerHTML =
-    error ||
-    `<a class="btn green" href="${wa}?text=${encoded}">WhatsApp</a> <a class="btn" href="mailto:${mail}?subject=Trip%20Sri%20Lanka&body=${encoded}">${list("send")[0]}</a> ${button(list("send")[1], "copy", "btn")}`;
-}
+
 function clock() {
   const el = document.querySelector("time");
   if (el) {
@@ -396,6 +489,10 @@ document.addEventListener("click", async (e) => {
     return;
   }
   const b = el.closest("button");
+  if (b?.dataset.brief) {
+    dossier(+b.dataset.brief, b);
+    return;
+  }
   if (!b?.dataset.act) return;
 
   const [act, key] = b.dataset.act!.split(" "),
@@ -419,17 +516,25 @@ document.addEventListener("click", async (e) => {
       build();
       break;
     case "carry":
-      if (!stops.size) stops.add(n);
+      stops.add(n);
       build();
-      location.hash = "tours";
-      $("#tours").scrollIntoView();
+      if (root) {
+        location.hash = "tours";
+        $("#tours").scrollIntoView();
+      } else dossier(matchTour[vibe]);
+
       break;
     case "season":
       pin = n;
       view = 0;
+      if (!root) {
+        location.href = href(guideKey) + "#" + n;
+        return;
+      }
       guide();
       location.hash = "guide";
       $("#guide").scrollIntoView();
+
       break;
     case "vibe":
       spot = -1;
@@ -454,11 +559,11 @@ document.addEventListener("click", async (e) => {
     case "reset":
       type = month = size = -1;
       vibe = 0;
-      from = to = "";
+
       stops.clear();
       spot = -1;
       hotel = visit = -1;
-      picks = ["tuk", "train"];
+      picks = ["tuk", "elephant"];
       build();
       break;
 
@@ -484,12 +589,13 @@ document.addEventListener("click", async (e) => {
       visit = pin;
       stops.add(pin);
       const [, , , stamp, interest] = sites[visit];
-      picks = [stamp, ...picks.filter((s) => s !== stamp).slice(0, 2)];
+      const mark = stamp === "surf" ? "boat" : stamp;
+      picks = [mark, ...picks.filter((s) => s !== mark).slice(0, 2)];
       vibe = interest;
-      if (month !== period) from = to = "";
+
       month = period;
       build();
-      postcard();
+      dossier(matchTour[vibe]);
       break;
     }
     case "theme":
@@ -523,7 +629,7 @@ document.addEventListener("click", async (e) => {
       break;
     case "hotel":
       hotel = n;
-      postcard();
+      dossier();
       break;
     case "help":
       openPanel(
@@ -535,25 +641,10 @@ document.addEventListener("click", async (e) => {
       break;
     case "art":
       if (!picks.includes(key)) picks = [key, ...picks.slice(0, 2)];
-      postcard();
+      dossier();
       break;
     case "plan":
-      postcard();
-      break;
-    case "pick":
-      picks = picks.includes(key)
-        ? picks.filter((s) => s !== key)
-        : [...picks, key];
-      summary();
-      break;
-    case "copy":
-      try {
-        await navigator.clipboard.writeText(message);
-        b.textContent = list("send")[2];
-      } catch {
-        window.getSelection()?.selectAllChildren($("#summary"));
-        b.textContent = list("send")[3];
-      }
+      dossier();
       break;
   }
   if (!b.isConnected && act !== "pin" && act !== "region")
@@ -570,22 +661,10 @@ document.addEventListener("change", (e) => {
     $("#language").focus({ preventScroll: true });
     return;
   }
-  if (id === "month") {
-    month = +value;
-    from = to = "";
-  }
-  if (id === "interest" || id === "pv") vibe = +value;
-  if (id === "ps") {
-    size = +value;
-    type = -1;
-  }
-  if (id === "from") {
-    from = value;
-    if (from) month = Number(from.slice(5, 7)) - 1;
-  }
-  if (id === "to") to = value;
+  if (id === "month") month = +value;
+  else if (id === "interest") vibe = +value;
+  else return;
   build();
-  if (dialog.open) summary();
 });
 
 const observer = new IntersectionObserver(
@@ -600,7 +679,7 @@ function observe() {
   document
     .querySelectorAll("section:not(.hero),.scene")
     .forEach((node) => observer.observe(node));
-  updateNav();
+  if (root) updateNav();
 }
 function updateNav() {
   const current = ids.find((id) => {
@@ -615,5 +694,30 @@ function updateNav() {
       else link.removeAttribute("aria-current");
     });
 }
-window.addEventListener("scroll", updateNav, { passive: true });
+if (root) window.addEventListener("scroll", updateNav, { passive: true });
+if (pageKey === guideKey && location.hash && sites[+location.hash.slice(1)])
+  pin = +location.hash.slice(1);
+document.addEventListener(
+  "toggle",
+  (e) => {
+    const el = e.target as HTMLDetailsElement;
+    if (el.open && el.matches(".dropdown"))
+      document
+        .querySelectorAll<HTMLDetailsElement>(".dropdown")
+        .forEach((x) => {
+          if (el !== x) x.open = false;
+        });
+  },
+  true,
+);
+const collapse = () =>
+  document
+    .querySelectorAll<HTMLDetailsElement>(".dropdown[open]")
+    .forEach((x) => (x.open = false));
+document.addEventListener("click", (e) => {
+  if (!(e.target as HTMLElement).closest(".dropdown")) collapse();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") collapse();
+});
 render();

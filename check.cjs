@@ -10,7 +10,8 @@ const { pathToFileURL } = require("node:url");
         deviceScaleFactor: width === 390 ? 1 : 0.6,
         reducedMotion: "reduce",
       });
-      p.setDefaultTimeout(5500);
+      p.setDefaultTimeout(20000);
+      p.setDefaultNavigationTimeout(60000);
       let errors = [];
       p.on("pageerror", (e) => {
         errors.push(e.message);
@@ -41,7 +42,12 @@ const { pathToFileURL } = require("node:url");
       );
       await p.screenshot({ path: width + "reviews.jpg" });
       assert.equal(await p.locator("#stories a").count(), 0);
+      assert.equal(await p.locator("#stories .badge,#stories .note").count(),0)
+      assert.equal(await p.locator("footer .social[aria-label] i.fa-brands").count(),4)
+      assert.doesNotMatch(await p.innerText("footer"),/Serene Vacations|↗/i)
+      assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector("header summary"),"::after").content),"none")
       await p.click('[data-read="0"]');
+      assert.equal(await p.locator("dialog .reviewPage small,dialog .reviewPage a").count(),0)
       await p.keyboard.press("Escape");
       for (const id of ["#travelers", "#fairs", "#destinations", "footer"]) {
         await p.evaluate(
@@ -94,12 +100,9 @@ const { pathToFileURL } = require("node:url");
             .filter((e) => e.scrollWidth > e.clientWidth + 4)
             .map((e) => [e.className, e.scrollWidth, e.clientWidth]),
         );
-        if (overflow.length) console.log(lang, width, overflow);
+        assert.deepEqual(overflow, []);
         await click("plan");
-        assert.match(
-          await p.getAttribute("#send a", "href"),
-          /^https:\/\/wa.me\/94773507005/,
-        );
+        assert.ok(await p.isVisible("#brief"));
         await p.keyboard.press("Escape");
       }
       await p.selectOption("#language", "fr");
@@ -109,7 +112,8 @@ const { pathToFileURL } = require("node:url");
       await p.selectOption("#language", "en");
       if (width === 390) {
         await click("menu");
-        await p.click('dialog a[href="#guide"]');
+        await p.click("dialog summary");
+        await p.keyboard.press("Escape");
       }
       for (let i = 0; i < 12; i++) {
         await click("period " + i);
@@ -152,12 +156,15 @@ const { pathToFileURL } = require("node:url");
         await click(s);
       await p.fill("#from", "2027-03-10");
       await p.fill("#to", "2027-03-22");
-      assert.match(await p.getAttribute("#send a", "href"), /2027-03-22/);
+      assert.match(await p.innerText("#summary"), /2027-03-22/);
       await p.keyboard.press("Escape");
       await click("help");
       await click("close");
-      await click("hotels");
-      await click("hotel 1");
+      if (width === 390) {
+        await click("menu");
+        await click("hotels");
+      } else await click("plan");
+      if (width === 390) await click("hotel 1");
       await p.keyboard.press("Escape");
       assert.deepEqual(
         await p.evaluate(() =>

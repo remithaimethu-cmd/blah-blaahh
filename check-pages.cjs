@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 (async () => {
+  if (!process.argv.includes("--live")) await require("./matrix.cjs")();
   const live = process.argv.includes("--live");
   const base = "https://remithaimethu-cmd.github.io/blah-blaahh/";
   const browser = await chromium.launch({ channel: "chrome" });
